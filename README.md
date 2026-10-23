@@ -8,29 +8,3 @@ The applications are:
 Write any story you want locally on your computer:
 
 [Story Loom Landing Page](https://github.com/christian-marheim-ai-made/story_loom/blob/main/README.md).
-
-
-
-## Coming soon:
-### Slay Slayer 3
-MMORPG written from scratch in Rust. Pipelines and tools are separate repos.
-* Map terrain generator
-* Packaging pipelines for resources
-* Single-player client
-* Multi-player client
-* Server
-
-Screenshot, video and examples coming.
-
-### Strategic Analyser tool for fantasy-universe called Starcraft
-Screenshot, video and examples coming.
-
-### llm-bootstrap 
-Bootstrap pack for running pipelines and apps on local GPU by reserving and releasing automatically.
-Modules: client/server/coordinator
-Screenshot, video and examples coming.
-
-### Trading apps for various strategies
-Screenshot, video and examples coming.
-
-### Torrent-client in Go
