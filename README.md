@@ -12,8 +12,13 @@ Write any story you want locally on your computer:
 
 
 ## Strategy Analyser
-A pipeline that takes a strategy game, breaks the events happening there apart and analysing them in a chronological order for reviewing what actually happened in the heat of battle:
+A pipeline where a local LLM reads data from a battle in a strategy game.
+It then analyses what went wrong and right in the battle by first datamining the battle using deterministic tools made by AI.
+We then let the LLM analyse the data, before it creates a "Battle Report", shown in the examples below:
 
+Battle reports example: 
+
+Repository:
 [Strategy Analyser](https://github.com/christian-marheim-ai-made/sc2-analyst)
 
 
