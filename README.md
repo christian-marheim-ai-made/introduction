@@ -24,6 +24,13 @@ Battle reports example:
 Repository:
 [Strategy Analyser](https://github.com/christian-marheim-ai-made/sc2-analyst)
 
+## Write natural language - Generate a executable content for a game
+
+For diagram:
+[ss3-plot-to-quest-pipeline](https://marheimlabs.com/?part=pipelines)
+
+Repository:
+[ss3-plot-to-quest-pipeline](https://github.com/christian-marheim-ai-made/ss3-plot-to-quest-pipeline)
 
 ## Dictaphone
 A small standalone app that lets me run a voice-to-text model together with adjustments for my norwegian-accent english for controlling applications using voice.
