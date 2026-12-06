@@ -1,6 +1,6 @@
 # Introduction
 Welcome to Christian Marheim's public repository for code written by AI. 
-For any questions, reach out to my LinkedIn profile.
+For any questions, reach out to my LinkedIn profile: https://www.linkedin.com/in/christian-marheim/
 
 The applications are:
 
