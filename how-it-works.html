@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How it works</title>
+<!--
+  The flow sketch. Everything that draws it lives in this file: the layout, both diagrams, and the two
+  text versions - "simple" (never heard of RTS) and "detailed" (real data, the files that do each step).
+  The one thing it cannot do itself is read a game: tools/sketch_data.py runs the pipeline on one game
+  and writes the numbers into the game-data block below. Plain on purpose: the look is Fable's to make.
+-->
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#6b6a66;--line:#c9c6bd;--box:#ffffff;--repo:#eef4fb;--model:#f6efe4;--side:#f1f1ef;
+--us:#2f6fb2;--them:#c0522c;--fight:#9a9a94;--fightbig:#c0522c;--focus:#7a6fc0;--born:#6fa36a;--died:#b5584a;--ring:#2f6fb2}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#171716;--fg:#ecebe7;--muted:#a3a19b;--line:#45433f;
+--box:#22211f;--repo:#1e2733;--model:#2b261e;--side:#262624;--ring:#6ea8e6}}
+:root[data-theme="dark"]{--bg:#171716;--fg:#ecebe7;--muted:#a3a19b;--line:#45433f;--box:#22211f;--repo:#1e2733;--model:#2b261e;--side:#262624;--ring:#6ea8e6}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif;margin:0;padding:24px 16px}
+main{max-width:1200px;margin:0 auto} svg{width:100%;height:auto;display:block}
+h1{font-size:26px;margin:0 0 4px} h2{font-size:19px;margin:36px 0 6px} p{color:var(--muted);max-width:820px}
+.modes{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 22px}
+.mode{font:inherit;text-align:left;background:var(--box);color:var(--fg);border:1px solid var(--line);border-radius:10px;
+padding:10px 16px;cursor:pointer;min-width:240px}
+.mode .n{display:block;font-weight:600;font-size:15px}
+.mode .d{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.mode[aria-pressed="true"]{border-color:var(--ring);box-shadow:0 0 0 3px var(--ring)}
+.mode:focus-visible{outline:2px dashed var(--ring);outline-offset:4px}
+footer{margin-top:28px;font-size:12px;color:var(--muted)}
+.box rect{fill:var(--box);stroke:var(--line)} .repo rect{fill:var(--repo)} .model rect{fill:var(--model)} .side rect{fill:var(--side)}
+.t{font-weight:600;font-size:14px;fill:var(--fg)} .b{font-size:12px;fill:var(--fg)} .w{font-size:11px;fill:var(--muted);font-family:ui-monospace,monospace}
+.note,.axis{font-size:12px;fill:var(--muted)} .arrow{stroke:var(--muted);stroke-width:1.4} .head{fill:var(--muted)}
+.grid{stroke:var(--line);stroke-dasharray:2 4} .lane{stroke:var(--line)}
+.born{fill:var(--born)} .died{fill:var(--died)} .fight{fill:var(--fight)} .fightbig{fill:var(--fightbig)} .focus{fill:var(--focus);opacity:.7}
+.line{fill:none;stroke-width:2.2} .line.us{stroke:var(--us)} .line.them{stroke:var(--them)}
+circle.us{fill:var(--us)} circle.them{fill:var(--them)} .tick{stroke:var(--us);stroke-width:2} .fact{font-size:12px;fill:var(--fg);font-family:ui-monospace,monospace}
+.simple .fact{font-family:inherit;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<div class="modes" role="group" aria-label="How much detail">
+  <button class="mode" type="button" data-mode="simple" aria-pressed="true">
+    <span class="n">I've never heard about RTS</span><span class="d">Keep description simple</span></button>
+  <button class="mode" type="button" data-mode="detailed" aria-pressed="false">
+    <span class="n">I know about StarCraft/RTS</span><span class="d">Use real data / detailed information</span></button>
+</div>
+<h1 id="h1"></h1>
+<p id="intro"></p>
+<h2 id="h-flow"></h2>
+<div id="flow"></div>
+<h2 id="h-game"></h2>
+<p id="p-game"></p>
+<div id="game"></div>
+<footer>Copyright © 2026 the repository owner. All rights reserved.</footer>
+</main>
+
+<script type="application/json" id="game-data">
+{"bases":[{"t":179.87,"type":"Nexus","us":true,"who":"Ally_2"},{"t":366.61,"type":"Nexus","us":true,"who":"Ally_2"},{"t":654.24,"type":"Nexus","us":true,"who":"Ally_2"},{"t":1057.9,"type":"Nexus","us":true,"who":"Ally_2"},{"t":1446.52,"type":"Nexus","us":true,"who":"Ally_2"},{"t":61.47,"type":"OrbitalCommand","us":true,"who":"Player_1"},{"t":297.46,"type":"OrbitalCommand","us":true,"who":"Player_1"},{"t":678.53,"type":"OrbitalCommand","us":true,"who":"Player_1"},{"t":1038.93,"type":"OrbitalCommand","us":true,"who":"Player_1"},{"t":1444.91,"type":"CommandCenter","us":true,"who":"Player_1"},{"t":77.99,"type":"Hatchery","us":true,"who":"Ally_3"},{"t":108.39,"type":"Hatchery","us":true,"who":"Ally_3"},{"t":366.96,"type":"Hatchery","us":true,"who":"Ally_3"},{"t":407.86,"type":"Hatchery","us":true,"who":"Ally_3"},{"t":616.29,"type":"Hatchery","us":true,"who":"Ally_3"},{"t":945.8,"type":"Hatchery","us":true,"who":"Ally_3"},{"t":1032.23,"type":"Hatchery","us":true,"who":"Ally_3"},{"t":1316.88,"type":"Hatchery","us":true,"who":"Ally_3"},{"t":1390.98,"type":"Hatchery","us":true,"who":"Ally_3"},{"t":1536.47,"type":"Hatchery","us":true,"who":"Ally_3"},{"t":88.12,"type":"Nexus","us":false,"who":"Enemy_1"},{"t":323.97,"type":"Nexus","us":false,"who":"Enemy_1"},{"t":631.96,"type":"Nexus","us":false,"who":"Enemy_1"},{"t":871.07,"type":"Nexus","us":false,"who":"Enemy_1"},{"t":966.88,"type":"Nexus","us":false,"who":"Enemy_1"},{"t":316.92,"type":"OrbitalCommandFlying","us":false,"who":"Enemy_2"},{"t":621.61,"type":"CommandCenter","us":false,"who":"Enemy_2"},{"t":840.09,"type":"CommandCenter","us":false,"who":"Enemy_2"},{"t":945.8,"type":"CommandCenter","us":false,"who":"Enemy_2"},{"t":966.92,"type":"CommandCenter","us":false,"who":"Enemy_2"},{"t":1043.08,"type":"PlanetaryFortress","us":false,"who":"Enemy_2"},{"t":1332.77,"type":"CommandCenter","us":false,"who":"Enemy_2"},{"t":1453.48,"type":"CommandCenter","us":false,"who":"Enemy_2"},{"t":1489.6,"type":"CommandCenter","us":false,"who":"Enemy_2"},{"t":1491.38,"type":"CommandCenter","us":false,"who":"Enemy_2"},{"t":227.1,"type":"OrbitalCommand","us":false,"who":"Enemy_3"},{"t":479.87,"type":"OrbitalCommand","us":false,"who":"Enemy_3"},{"t":884.11,"type":"CommandCenter","us":false,"who":"Enemy_3"},{"t":976.88,"type":"CommandCenter","us":false,"who":"Enemy_3"},{"t":1039.42,"type":"CommandCenterFlying","us":false,"who":"Enemy_3"}],"build":[{"name":"SupplyDepot","t":27.01},{"name":"CommandCenter","t":61.47},{"name":"Barracks","t":73.08},{"name":"SupplyDepot","t":92.63},{"name":"Barracks","t":104.82},{"name":"Refinery","t":138.12},{"name":"Barracks","t":144.15},{"name":"Barracks","t":170.22},{"name":"BarracksTechLab","t":188.66},{"name":"BarracksTechLab","t":190.89},{"name":"Bunker","t":212.14},{"name":"SupplyDepot","t":248.35},{"name":"SupplyDepot","t":249.02},{"name":"CommandCenter","t":297.46},{"name":"Barracks","t":301.47},{"name":"Barracks","t":302.19},{"name":"Barracks","t":303.93},{"name":"Refinery","t":305.09},{"name":"SupplyDepot","t":306.65},{"name":"EngineeringBay","t":344.11},{"name":"EngineeringBay","t":344.91},{"name":"SupplyDepot","t":357.41},{"name":"SupplyDepot","t":357.77}],"facts":["F2 [Team A] Team A (Player_1's team): Ally_2 (Protoss), Player_1 (Terran), Ally_3 (Zerg). Result: Win.","F7 [both] Fight 10, 9:08-9:48 at Enemy_2's main (held by Enemy_2): Team A (Player_1's team) lost 4100 value (22 deaths) and Team B lost 1050 value (18 deaths); Team B came out ahead (it lost less value). Deaths fell in 2 separate place(s).","F17 [Team A] Ally_2: lost 33320 value, killed 37350 (ratio 1.12); collected 58384; lost 57% of what it collected."],"fights":[{"big":false,"end":185.13,"id":1,"start":185.13,"value":50},{"big":false,"end":259.64,"id":2,"start":251.61,"value":150},{"big":false,"end":286.25,"id":3,"start":274.82,"value":1025},{"big":false,"end":328.48,"id":4,"start":316.74,"value":150},{"big":false,"end":343.35,"id":5,"start":343.35,"value":50},{"big":false,"end":410.49,"id":6,"start":373.17,"value":2450},{"big":false,"end":443.12,"id":7,"start":443.12,"value":100},{"big":false,"end":485.27,"id":8,"start":485.27,"value":25},{"big":false,"end":528.62,"id":9,"start":497.37,"value":4800},{"big":false,"end":588.93,"id":10,"start":548.66,"value":5150},{"big":false,"end":606.34,"id":11,"start":599.55,"value":650},{"big":false,"end":652.19,"id":12,"start":648.39,"value":600},{"big":true,"end":932.86,"id":13,"start":680.18,"value":63150},{"big":true,"end":1150.04,"id":14,"start":964.82,"value":31750},{"big":true,"end":1308.75,"id":15,"start":1168.26,"value":35050},{"big":false,"end":1330.58,"id":16,"start":1321.16,"value":950},{"big":true,"end":1430.8,"id":17,"start":1349.55,"value":17090},{"big":true,"end":1594.91,"id":18,"start":1459.11,"value":23405}],"focus":[{"end":932.86,"fight":13,"start":680.18},{"end":1150.04,"fight":14,"start":964.82},{"end":1308.75,"fight":15,"start":1168.26},{"end":1430.8,"fight":17,"start":1349.55},{"end":1594.91,"fight":18,"start":1459.11}],"game":{"length_s":1594.91,"map":"Sandstorm CE","start":"2026-10-17 10:08"},"history":{"born":[489,54,64,91,69,102,86,132,149,95,168,161,98,151,66,137,96,119,82,109,85,82,45,56,78,99,29],"died":[6,6,10,23,27,33,41,33,50,65,54,70,154,190,98,101,118,64,185,99,97,95,37,141,69,123,73]},"standing":{"t":[0.0,60.0,120.0,180.0,240.0,300.0,360.0,420.0,480.0,540.0,600.0,660.0,720.0,780.0,840.0,900.0,960.0,1020.0,1080.0,1140.0,1200.0,1260.0,1320.0,1380.0,1440.0,1500.0,1560.0,1594.91],"teams":[{"standing":[null,4880.7,7278.3,10547.0,14180.1,18604.6,23777.7,28331.7,36468.7,41952.3,47419.0,55261.2,63463.0,64411.5,65089.5,66008.5,66347.1,71941.8,77476.0,71534.1,72546.2,74173.6,74105.5,77781.2,76696.8,80851.9,83954.8,84781.3],"us":true},{"standing":[null,4777.3,7091.6,10465.1,14060.0,17090.9,21193.8,24890.1,30501.3,34447.8,39443.0,46099.8,51712.0,53276.4,53631.0,55271.5,55773.0,56292.4,57225.3,53373.0,53217.2,53022.2,46750.2,47218.0,43103.2,42318.2,37888.3,33202.8],"us":false}]}}
+</script>
+
+<script>
+"use strict";
+const DATA = JSON.parse(document.getElementById("game-data").textContent);
+
+// ------------------------------------------------------------------------------------------------
+// the two text versions: every visible text has one of each
+// ------------------------------------------------------------------------------------------------
+const TEXT = {
+  detailed: {
+    h1: "How it works",
+    intro: "A replay is read once, front to back. Each aspect of the game - fights, build, economy, bases, camera - " +
+      "is kept in a repository of its own. The repositories are combined into one view of the game, cut into numbered " +
+      "facts, and only then does a local model write about it. Every claim it makes is checked against the facts it cites.",
+    hFlow: "The flow",
+    note: "each repository walks the same history and keeps one aspect",
+    hGame: (g) => "One game, aspect by aspect: " + g.map + " · " + g.start,
+    pGame: "The same game drawn from the code's own output (<code>tools/sketch_data.py</code> reads it through the " +
+      "pipeline): the history on one time axis, then each repository's share of it, then the facts the brief makes of " +
+      "them. Blue is your team, red the enemy.",
+    box: {
+      replay: ["Replay", ".SC2Replay - the game as the client saved it", "your replay folder"],
+      intake: ["Intake", "an anonymised twin: every other player's name replaced, same size, verified", "tools/intake_replay.py"],
+      record: ["Game record", "ONE pass through the replay's history: every unit's birth, death and position, " +
+        "the economy every 7 s, upgrades, camera, commands", "src/sc2analyst/adapter_sc2.py · load_game"],
+      fights: ["Fights", "deaths grouped; a fight ends when the fighting stops for 10 s", "fights.py"],
+      build: ["Build", "build order, idle production, supply blocks, larva, warp-ins", "build.py"],
+      trade: ["Economy & trade", "value lost and killed, collected, expansions, what killed whom", "repositories.py"],
+      terrain: ["Bases & terrain", "who held which base when; where each fight was", "terrain.py"],
+      focus: ["Camera focus", "where each player looked during the big fights", "focus.py"],
+      standing: ["Standing", "each team's collected minus lost, minute by minute", "analyse.py · timeline.py"],
+      combine: ["Combine → payload", "every repository for one player's point of view; each checked against its mirror",
+        "src/sc2analyst/analyse.py · analyse"],
+      brief: ["Brief", "the payload cut into numbered facts F1…Fn that a model may cite", "src/sc2analyst/brief.py · build"],
+      model: ["Model passes", "local model through llm-bootstrap: team ×2 → final → plot → wordsmith. Every claim is " +
+        "dropped unless its numbers are in the facts it cites", "src/sc2analyst/assess.py · llm.py"],
+      page: ["Page + battle report", "one standalone HTML file per game", "src/sc2analyst/page.py"],
+      map: ["Map layer", "bases, ramps, start spots and the minimap of each map, extracted once",
+        "tools/extract_map_features.py"],
+    },
+    lane: {
+      history: ["History", "units born / died per minute"],
+      fights: ["Fights", "fights.py - each bar one fight"],
+      economy: ["Economy", "standing: collected minus lost"],
+      bases: ["Bases", "town halls started"],
+      build: ["Build", "your structures, first 6 minutes"],
+      camera: ["Camera", "the big fights' windows (focus.py)"],
+      combined: ["Combined", "one brief: numbered facts"],
+    },
+    tip: {
+      fight: (f) => "Fight " + f.id + ", " + clock(f.start) + "-" + clock(f.end) + ", " + f.value + " value",
+      base: (b) => b.who + " " + b.type + " " + clock(b.t),
+      build: (b) => b.name + " " + clock(b.t),
+      focus: (f) => "focus during fight " + f.fight,
+    },
+    facts: (lines) => lines,
+  },
+  simple: {
+    h1: "How it works",
+    intro: "In a strategy game, two teams build armies and fight. The game saves a recording of every match. " +
+      "This app reads the recording and writes a short story about what happened.",
+    hFlow: "The steps",
+    note: "Each box looks at one part of the match.",
+    hGame: () => "One real match, piece by piece",
+    pGame: "Time runs from left to right. Each row is one thing the app watched. Blue is your team, red is the other team.",
+    box: {
+      replay: ["Recording", "The game saves every match as a file.", ""],
+      intake: ["Hide names", "The other players' names are swapped out.", ""],
+      record: ["Read once", "The app reads the whole match, start to end.", ""],
+      fights: ["Fights", "When the armies met.", ""],
+      build: ["Building", "What each player built, and when.", ""],
+      trade: ["Money", "What each team earned and lost.", ""],
+      terrain: ["Places", "Where on the map things happened.", ""],
+      focus: ["Attention", "Where each player was looking.", ""],
+      standing: ["Who was ahead", "Each team's strength over time.", ""],
+      combine: ["Put together", "All the parts become one picture of the match.", ""],
+      brief: ["Facts", "A numbered list of things that are true.", ""],
+      model: ["AI writer", "An AI on this computer writes the story. Anything it cannot back with a fact is removed.", ""],
+      page: ["Report", "One web page with the story of the match.", ""],
+      map: ["The map", "Where the bases and paths are.", ""],
+    },
+    lane: {
+      history: ["Activity", "green: new units, red: lost units"],
+      fights: ["Fights", "bigger bar, bigger fight"],
+      economy: ["Strength", "higher line, stronger team"],
+      bases: ["New bases", "one dot, one new base"],
+      build: ["Building", "one line, one building"],
+      camera: ["Attention", "when the big fights happened"],
+      combined: ["Facts", "what the AI may use"],
+    },
+    tip: {
+      fight: (f) => "A fight at " + clock(f.start),
+      base: (b) => "New base at " + clock(b.t),
+      build: (b) => "Built at " + clock(b.t),
+      focus: () => "A big fight",
+    },
+    facts: simpleFacts,
+  },
+};
+
+// the detailed facts, said simply - read from the facts themselves, nothing invented
+function simpleFacts(lines) {
+  const team = lines.find((l) => /Result: /.test(l)) || "";
+  const ours = (team.match(/(Team [AB]) \([^)]*'s team\)/) || [])[1];
+  const num = (s) => Number(s).toLocaleString("en-US");
+  return lines.map((l) => {
+    const id = (l.match(/^F(\d+)/) || [])[1] || "";
+    let m;
+    if ((m = l.match(/\): (.*)\. Result: (\w+)/))) {
+      const n = m[1].split(", ").length;
+      return id + ". Your team had " + n + " players. You " + (m[2] === "Win" ? "won." : "lost.");
+    }
+    if ((m = l.match(/Fight \d+, (\d+:\d{2})-(\d+:\d{2})/))) {
+      const ahead = (l.match(/(Team [AB]) came out ahead/) || [])[1];
+      const who = !ahead ? "" : ahead === ours ? " Your team did better." : " The other team did better.";
+      return id + ". A fight from " + m[1] + " to " + m[2] + "." + who;
+    }
+    if ((m = l.match(/\] ([^:]+): lost (\d+) value, killed (\d+)/))) {
+      return id + ". " + m[1] + " lost units worth " + num(m[2]) + " and destroyed units worth " + num(m[3]) + ".";
+    }
+    return id + ". One more fact the app counted.";
+  });
+}
+
+// ------------------------------------------------------------------------------------------------
+// drawing
+// ------------------------------------------------------------------------------------------------
+const W = 1180, LEFT = 235, RIGHT = 30;
+const FLOW = ["replay", "intake", "record"];
+const REPOS = ["fights", "build", "trade", "terrain", "focus", "standing"];
+const AFTER = ["combine", "brief", "model", "page"];
+let mode = "simple";
+
+function clock(t) { t = Math.floor(t); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); }
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
+function T() { return TEXT[mode]; }
+
+function wrap(s, n) {
+  const lines = []; let cur = "";
+  for (const w of s.split(/\s+/).filter(Boolean)) {
+    if (cur.length + w.length + 1 > n && cur) { lines.push(cur); cur = w; }
+    else cur = (cur + " " + w).trim();
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+function box(x, y, w, h, id, cls) {
+  const [title, body, where] = T().box[id];
+  const out = ['<g class="' + (cls || "box") + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="8"/>',
+    '<text x="' + (x + 10) + '" y="' + (y + 20) + '" class="t">' + esc(title) + "</text>"];
+  wrap(body, Math.max(18, Math.floor(w / 6.6))).slice(0, 4).forEach((ln, i) =>
+    out.push('<text x="' + (x + 10) + '" y="' + (y + 38 + 14 * i) + '" class="b">' + esc(ln) + "</text>"));
+  if (where) out.push('<text x="' + (x + 10) + '" y="' + (y + h - 9) + '" class="w">' + esc(where) + "</text>");
+  return out.join("") + "</g>";
+}
+
+function arrow(x1, y1, x2, y2) {
+  return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" class="arrow" marker-end="url(#head)"/>';
+}
+
+const DEFS = '<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" ' +
+  'orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="head"/></marker></defs>';
+
+function flowSvg() {
+  const parts = []; const bw = 300, bh = 92, cx = W / 2 - bw / 2;
+  let y = 10;
+  FLOW.forEach((id, i) => {
+    parts.push(box(cx, y, bw, bh, id));
+    if (i < FLOW.length - 1) parts.push(arrow(W / 2, y + bh, W / 2, y + bh + 26));
+    y += bh + 30;
+  });
+  // the game record fans out to every repository: room above the repositories for the arrows
+  const recordBottom = y - 30, fanOut = 84, top = recordBottom + fanOut;
+  const n = REPOS.length, gap = 12, rw = Math.floor((W - 2 * 20 - gap * (n - 1)) / n), rh = 112;
+  parts.push('<text x="20" y="' + (recordBottom + 18) + '" class="note">' + esc(T().note) + "</text>");
+  REPOS.forEach((id, i) => {
+    const x = 20 + i * (rw + gap);
+    parts.push(arrow(W / 2, recordBottom, x + rw / 2, top - 2));
+    parts.push(box(x, top, rw, rh, id, "box repo"));
+  });
+  // ...and they are combined: room below them for the arrows in
+  const reposBottom = top + rh, fanIn = 70, after = reposBottom + fanIn;
+  REPOS.forEach((id, i) => parts.push(arrow(20 + i * (rw + gap) + rw / 2, reposBottom, W / 2, after - 2)));
+  y = after;
+  AFTER.forEach((id, i) => {
+    parts.push(box(cx - 60, y, bw + 120, bh, id, "box" + (id === "model" ? " model" : "")));
+    if (i < AFTER.length - 1) parts.push(arrow(W / 2, y + bh, W / 2, y + bh + 26));
+    y += bh + 30;
+  });
+  parts.push(box(W - 250, 10, 230, 92, "map", "box side"));
+  const terrain = REPOS.indexOf("terrain");
+  parts.push(arrow(W - 135, 102, 20 + terrain * (rw + gap) + rw / 2 + 40, top - 2));
+  return '<svg viewBox="0 0 ' + W + " " + (y - 20) + '" role="img" aria-label="' + esc(T().hFlow) + '">' + DEFS + parts.join("") + "</svg>";
+}
+
+function gameSvg() {
+  const end = DATA.game.length_s, span = W - LEFT - RIGHT;
+  const X = (t) => LEFT + span * Math.max(0, Math.min(1, t / end));
+  const out = []; let y = 30;
+  for (let m = 0; m <= Math.floor(end / 60); m += 5) {
+    out.push('<line x1="' + X(m * 60) + '" y1="20" x2="' + X(m * 60) + '" y2="' + (10 + 7 * 74) + '" class="grid"/>' +
+      '<text x="' + (X(m * 60) - 10) + '" y="14" class="axis">' + m + ":00</text>");
+  }
+  function lane(id) {
+    const [title, sub] = T().lane[id];
+    out.push('<text x="10" y="' + (y + 22) + '" class="t">' + esc(title) + '</text><text x="10" y="' + (y + 38) + '" class="w">' + esc(sub) + "</text>");
+    out.push('<line x1="' + LEFT + '" y1="' + (y + 60) + '" x2="' + (W - RIGHT) + '" y2="' + (y + 60) + '" class="lane"/>');
+    const y0 = y; y += 74; return y0;
+  }
+  const tip = (s) => "<title>" + esc(s) + "</title>";
+  // the history
+  let y0 = lane("history");
+  const born = DATA.history.born, died = DATA.history.died;
+  const top = Math.max(1, ...born, ...died), colw = span / (end / 60) - 2;
+  born.forEach((b, m) => {
+    const hb = 26 * b / top, hd = 26 * died[m] / top;
+    out.push('<rect x="' + (X(m * 60) + 1) + '" y="' + (y0 + 32 - hb) + '" width="' + colw + '" height="' + hb + '" class="born"/>');
+    out.push('<rect x="' + (X(m * 60) + 1) + '" y="' + (y0 + 32) + '" width="' + colw + '" height="' + hd + '" class="died"/>');
+  });
+  // fights
+  y0 = lane("fights");
+  const vmax = Math.max(1, ...DATA.fights.map((f) => f.value));
+  DATA.fights.forEach((f) => {
+    const h = 8 + 44 * f.value / vmax, x1 = X(f.start), x2 = Math.max(X(f.end), X(f.start) + 3);
+    out.push('<rect x="' + x1 + '" y="' + (y0 + 58 - h) + '" width="' + (x2 - x1) + '" height="' + h + '" class="' + (f.big ? "fightbig" : "fight") + '">' + tip(T().tip.fight(f)) + "</rect>");
+  });
+  // economy
+  y0 = lane("economy");
+  const st = DATA.standing, all = st.teams.flatMap((t) => t.standing.filter((v) => v !== null));
+  const smax = Math.max(1, ...all);
+  st.teams.forEach((team) => {
+    const pts = st.t.map((t, i) => [t, team.standing[i]]).filter(([, v]) => v !== null)
+      .map(([t, v]) => X(t).toFixed(1) + "," + (y0 + 58 - 50 * v / smax).toFixed(1)).join(" ");
+    out.push('<polyline points="' + pts + '" class="line ' + (team.us ? "us" : "them") + '"/>');
+  });
+  // bases
+  y0 = lane("bases");
+  DATA.bases.forEach((b) => out.push('<circle cx="' + X(b.t) + '" cy="' + (y0 + (b.us ? 22 : 44)) + '" r="5" class="' + (b.us ? "us" : "them") + '">' + tip(T().tip.base(b)) + "</circle>"));
+  // build
+  y0 = lane("build");
+  DATA.build.forEach((b) => out.push('<line x1="' + X(b.t) + '" y1="' + (y0 + 16) + '" x2="' + X(b.t) + '" y2="' + (y0 + 52) + '" class="tick">' + tip(T().tip.build(b)) + "</line>"));
+  // camera
+  y0 = lane("camera");
+  DATA.focus.forEach((f) => out.push('<rect x="' + X(f.start) + '" y="' + (y0 + 26) + '" width="' + Math.max(2, X(f.end) - X(f.start)) + '" height="18" class="focus">' + tip(T().tip.focus(f)) + "</rect>"));
+  // combined
+  y0 = lane("combined");
+  const rows = T().facts(DATA.facts.slice(0, 3)).flatMap((f) => wrap(f, 130));
+  rows.forEach((ln, i) => out.push('<text x="' + LEFT + '" y="' + (y0 + 14 + 15 * i) + '" class="fact">' + esc(ln) + "</text>"));
+  y += Math.max(0, 15 * rows.length - 50);
+  return '<svg viewBox="0 0 ' + W + " " + (y + 10) + '" role="img" aria-label="' + esc(T().hGame(DATA.game)) + '">' + out.join("") + "</svg>";
+}
+
+function render() {
+  const t = T();
+  document.documentElement.classList.toggle("simple", mode === "simple");
+  document.getElementById("h1").textContent = t.h1;
+  document.getElementById("intro").textContent = t.intro;
+  document.getElementById("h-flow").textContent = t.hFlow;
+  document.getElementById("flow").innerHTML = flowSvg();
+  document.getElementById("h-game").textContent = t.hGame(DATA.game);
+  document.getElementById("p-game").innerHTML = t.pGame;
+  document.getElementById("game").innerHTML = DATA.game ? gameSvg() : "";
+  document.querySelectorAll(".mode").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+}
+
+document.querySelectorAll(".mode").forEach((b) => b.addEventListener("click", () => { mode = b.dataset.mode; render(); }));
+render();
+</script>
+</body>
+</html>
