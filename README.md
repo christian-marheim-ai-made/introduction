@@ -16,7 +16,7 @@ A pipeline where a local LLM reads data from a battle in a strategy game.
 It then analyses what went wrong and right in the battle by first datamining the battle using deterministic tools made by AI.
 We then let the LLM analyse the data, before it creates a "Battle Report", shown in the examples below:
 
-[Pipeline visualisation]([https://github.com/christian-marheim-ai-made/sc2-analyst](https://github.com/christian-marheim-ai-made/introduction/blob/main/how-analyser-pipeline-works.html))
+[Pipeline visualisation](https://github.com/christian-marheim-ai-made/introduction/blob/main/how-analyser-pipeline-works.html)
 
 
 Battle reports example: 
